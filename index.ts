@@ -314,7 +314,9 @@ self.addEventListener("fetch", (event) => {
     done();
   });
 
-  const { handler } = (await import("./dist/server/entry.mjs")) as {
+  // Built by `astro build`; kept in a variable so `astro check` does not try to resolve it before the build exists.
+  const astroEntry = "./dist/server/entry.mjs";
+  const { handler } = (await import(astroEntry)) as {
     handler: (req: unknown, res: unknown, next?: () => void) => void;
   };
   await app
